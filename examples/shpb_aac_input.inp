@@ -1,0 +1,45 @@
+*Heading
+** SHPB-AAC dynamic impact, RHT user material via VUMAT
+** Parameter placeholders <NP> <PEL> <AF> <NF> <D1> <D2>
+**   are substituted by scripts/sensitivity_scan.py
+**
+*Part, name=Specimen
+*Node
+** ... (truncated for brevity)
+*Element, type=C3D8R
+** ...
+*Solid Section, elset=AAC, material=AAC_RHT
+,
+*End Part
+**
+*Material, name=AAC_RHT
+*Density
+ 600.,
+*User Material, constants=11
+**  E,     nu,    fc,    ft,    NP,    PEL,   AF,    NF,    D1,    D2,    alpha_T
+ 3.0e9, 0.20, 3.5e6, 0.30e6, <NP>, <PEL>, <AF>, <NF>, <D1>, <D2>, 1.0e-5
+*Depvar
+ 12,
+**
+*Step, name=Impact, nlgeom=YES
+*Dynamic, Explicit
+,1.0e-3
+*Bulk Viscosity
+ 0.06, 1.2
+**
+** Incident bar pressure pulse (rise time controlled by amplitude curve)
+*Amplitude, name=IncWave, definition=TABULAR
+   0.000,   0.0
+   1.20e-4, 1.0
+   3.00e-4, 1.0
+   4.20e-4, 0.0
+**
+*Boundary
+ BarEnd, 1, 3, 0.
+*Cload, amplitude=IncWave
+ IncBarTip, 1, -1.5e7
+**
+*Output, field, frequency=10
+*Element Output
+ S, LE, SDV
+*End Step

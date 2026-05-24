@@ -1,0 +1,36 @@
+# Abaqus artefacts
+*.odb
+*.dat
+*.msg
+*.sta
+*.com
+*.prt
+*.sim
+*.mdl
+*.stt
+*.res
+*.fil
+*.log
+*.lck
+*.023
+*.SMABulk
+*.abq
+*.pac
+*.sel
+_scan/
+
+# Fortran build
+*.mod
+*.o
+*.obj
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Editor
+.idea/
+.vscode/
+*.swp
